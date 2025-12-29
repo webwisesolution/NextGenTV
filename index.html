@@ -1,0 +1,2905 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NextGenTV 🎬 | Ultimate Movie Discovery Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #e50914;
+            --secondary: #f5c518;
+            --accent: #00b4d8;
+            --dark-bg: #0a0a0a;
+            --dark-card: #1a1a1a;
+            --dark-text: #ffffff;
+            --light-bg: #ffffff;
+            --light-card: #f5f5f5;
+            --light-text: #1a1a1a;
+            --gray: #666;
+            --border: #333;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        [data-theme="light"] {
+            --bg-primary: var(--light-bg);
+            --bg-secondary: var(--light-card);
+            --bg-card: var(--light-card);
+            --text-primary: var(--light-text);
+            --text-secondary: var(--gray);
+            --border-color: #ddd;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: var(--dark-bg);
+            --bg-secondary: var(--dark-card);
+            --bg-card: var(--dark-card);
+            --text-primary: var(--dark-text);
+            --text-secondary: #aaa;
+            --border-color: var(--border);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            transition: var(--transition);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+
+        /* ===== LAYOUT ===== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo i {
+            font-size: 2rem;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .search-container {
+            flex: 1;
+            max-width: 700px;
+            margin: 0 2rem;
+        }
+
+        .search-box {
+            display: flex;
+            background: var(--bg-secondary);
+            border-radius: 50px;
+            padding: 12px 25px;
+            border: 2px solid transparent;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-box:focus-within {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(229, 9, 20, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .search-box input {
+            flex: 1;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1rem;
+            padding: 5px;
+            outline: none;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .search-btn {
+            background: linear-gradient(135deg, var(--primary), #c11119);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .search-btn:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 5px 15px rgba(229, 9, 20, 0.3);
+        }
+
+        .nav-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.2rem;
+            cursor: pointer;
+            position: relative;
+            padding: 12px;
+            border-radius: 50%;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--primary);
+            color: white;
+            font-size: 0.7rem;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            background: linear-gradient(135deg, rgba(0,0,0,0.9), rgba(229,9,20,0.3)),
+                        url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 120px 20px;
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 80%, rgba(229, 9, 20, 0.2) 0%, transparent 50%);
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--primary), var(--accent), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 20px rgba(229, 9, 20, 0.5); }
+            to { text-shadow: 0 0 30px rgba(0, 180, 216, 0.5); }
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-search {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .hero-search .search-box {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 20px 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* ===== MOVIE GRID ===== */
+        .section-title {
+            font-size: 2.5rem;
+            margin: 60px 0 30px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+
+        .movies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 30px;
+            padding: 20px 0;
+        }
+
+        .movie-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: var(--transition);
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+            position: relative;
+            box-shadow: var(--shadow);
+        }
+
+        .movie-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+            border-color: var(--primary);
+        }
+
+        .movie-poster {
+            width: 100%;
+            height: 330px;
+            object-fit: cover;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .movie-card:hover .movie-poster {
+            transform: scale(1.05);
+        }
+
+        .movie-info {
+            padding: 20px;
+            position: relative;
+        }
+
+        .movie-title {
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+            line-height: 1.3;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .movie-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .favorite-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(0, 0, 0, 0.7);
+            border: none;
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            z-index: 2;
+            backdrop-filter: blur(10px);
+            font-size: 1.2rem;
+        }
+
+        .favorite-btn:hover {
+            background: var(--primary);
+            transform: scale(1.15);
+            box-shadow: 0 5px 15px rgba(229, 9, 20, 0.3);
+        }
+
+        .favorite-btn.active {
+            color: var(--primary);
+            background: rgba(229, 9, 20, 0.2);
+            border: 2px solid var(--primary);
+        }
+
+        .movie-tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--primary);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            z-index: 2;
+        }
+
+        /* ===== FEATURED SECTION ===== */
+        .featured-section {
+            position: relative;
+            margin: 80px 0;
+        }
+
+        .featured-slider {
+            display: flex;
+            gap: 30px;
+            overflow-x: auto;
+            padding: 20px 0;
+            scrollbar-width: thin;
+            scroll-behavior: smooth;
+        }
+
+        .featured-slider::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .featured-slider::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 3px;
+        }
+
+        .featured-movie {
+            flex: 0 0 auto;
+            width: 400px;
+            background: var(--bg-card);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .featured-movie:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .featured-poster {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .featured-content {
+            padding: 25px;
+        }
+
+        /* ===== MOVIE DETAILS ===== */
+        .movie-details {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 60px;
+            padding: 60px 0;
+        }
+
+        @media (max-width: 1024px) {
+            .movie-details {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .detail-poster {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+            position: sticky;
+            top: 100px;
+        }
+
+        .detail-poster img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .detail-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            line-height: 1.1;
+        }
+
+        .detail-meta {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .rating-large {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        .rating-large i {
+            font-size: 2rem;
+        }
+
+        .genre-tags {
+            display: flex;
+            gap: 12px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+
+        .genre-tag {
+            background: linear-gradient(135deg, var(--primary), #c11119);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: var(--transition);
+        }
+
+        .genre-tag:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(229, 9, 20, 0.3);
+        }
+
+        .detail-overview {
+            margin: 40px 0;
+            line-height: 1.8;
+            font-size: 1.2rem;
+            background: var(--bg-secondary);
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 5px solid var(--primary);
+        }
+
+        .detail-actions {
+            display: flex;
+            gap: 20px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.1rem;
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), #c11119);
+            color: white;
+            box-shadow: 0 10px 25px rgba(229, 9, 20, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 15px 30px rgba(229, 9, 20, 0.4);
+        }
+
+        /* ===== CAST SECTION ===== */
+        .cast-section {
+            margin: 60px 0;
+        }
+
+        .cast-section h2 {
+            margin-bottom: 30px;
+        }
+
+        .cast-list {
+            display: flex;
+            gap: 25px;
+            overflow-x: auto;
+            padding: 20px 0;
+            scrollbar-width: thin;
+        }
+
+        .cast-item {
+            flex: 0 0 auto;
+            width: 150px;
+            text-align: center;
+            background: var(--bg-secondary);
+            padding: 20px;
+            border-radius: 15px;
+            transition: var(--transition);
+        }
+
+        .cast-item:hover {
+            transform: translateY(-10px);
+            background: var(--bg-card);
+            box-shadow: var(--shadow);
+        }
+
+        .cast-photo {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 3px solid var(--primary);
+        }
+
+        .cast-name {
+            font-weight: 700;
+            margin-bottom: 5px;
+            font-size: 1rem;
+        }
+
+        .cast-character {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+
+        /* ===== CATEGORIES ===== */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            padding: 40px 0;
+        }
+
+        .category-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, var(--primary), transparent);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .category-card:hover::before {
+            opacity: 0.1;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .category-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .category-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .category-count {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* ===== TRENDING NOW ===== */
+        .trending-section {
+            background: var(--bg-secondary);
+            border-radius: 30px;
+            padding: 60px;
+            margin: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .trending-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--accent), var(--secondary));
+        }
+
+        /* ===== PAGES ===== */
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-header {
+            padding: 60px 0 40px;
+            background: linear-gradient(135deg, var(--bg-primary), var(--bg-secondary));
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 40px;
+        }
+
+        /* ===== SEARCH RESULTS ===== */
+        .search-header {
+            padding: 40px 0;
+        }
+
+        .filters-container {
+            background: var(--bg-secondary);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+        }
+
+        .filters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .filter-group label {
+            font-weight: 600;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .filter-select {
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.1);
+            outline: none;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--bg-secondary);
+            padding: 80px 0 40px;
+            margin-top: 100px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 60px;
+            padding: 0 20px;
+        }
+
+        .footer-section h4 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            color: var(--text-primary);
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-section h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--primary);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            transform: translateX(10px);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--bg-card);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            font-size: 1.2rem;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-icon:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-5px) rotate(10deg);
+        }
+
+        .newsletter {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 30px;
+        }
+
+        .newsletter input {
+            width: 100%;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            margin-bottom: 15px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 60px auto 0;
+            padding-top: 40px;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        /* ===== LOADING ===== */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 80px;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 5px solid var(--bg-secondary);
+            border-top: 5px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 30px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* ===== BACK BUTTON ===== */
+        .back-btn {
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 0;
+            margin-bottom: 30px;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+
+        .back-btn:hover {
+            color: var(--primary);
+            transform: translateX(-10px);
+        }
+
+        /* ===== EMPTY STATE ===== */
+        .empty-state {
+            text-align: center;
+            padding: 100px 20px;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 30px;
+            color: var(--text-secondary);
+            opacity: 0.5;
+        }
+
+        .empty-state h3 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+        }
+
+        /* ===== PAGINATION ===== */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 60px 0;
+        }
+
+        .page-btn {
+            width: 50px;
+            height: 50px;
+            border: 2px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+
+        .page-btn:hover, .page-btn.active {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1200px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            
+            .detail-content h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 20px;
+                padding: 15px;
+            }
+            
+            .search-container {
+                width: 100%;
+                margin: 10px 0;
+                max-width: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .movie-details {
+                gap: 40px;
+            }
+            
+            .movies-grid {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 80px 20px;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .detail-content h1 {
+                font-size: 2.2rem;
+            }
+            
+            .detail-meta {
+                gap: 15px;
+            }
+            
+            .btn {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+            
+            .categories-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 20px;
+            }
+            
+            .featured-movie {
+                width: 300px;
+            }
+            
+            .trending-section {
+                padding: 40px 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .movies-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+            
+            .movie-poster {
+                height: 250px;
+            }
+            
+            .detail-actions {
+                flex-direction: column;
+            }
+            
+            .footer-bottom {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+        }
+
+        /* ===== NOTIFICATION ===== */
+        .notification {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, var(--primary), #c11119);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            z-index: 10000;
+            animation: slideInRight 0.3s ease;
+            max-width: 400px;
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* ===== STATS BAR ===== */
+        .stats-bar {
+            background: var(--bg-secondary);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 40px 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ===== SIMILAR MOVIES ===== */
+        .similar-movies {
+            margin: 60px 0;
+        }
+
+        .similar-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        /* ===== REVIEWS ===== */
+        .reviews-section {
+            margin: 60px 0;
+        }
+
+        .review-card {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--primary);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .review-text {
+            line-height: 1.8;
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo" onclick="showPage('home')">
+                <i class="fas fa-film"></i>
+                <span>NextGenTV</span>
+            </a>
+            
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search for movies, actors, directors, genres...">
+                    <button class="search-btn" onclick="performSearch()">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="nav-controls">
+                <button class="nav-btn" onclick="showPage('home')" title="Home">
+                    <i class="fas fa-home"></i>
+                </button>
+                <button class="nav-btn" onclick="showPage('categories')" title="Categories">
+                    <i class="fas fa-th-large"></i>
+                </button>
+                <button class="nav-btn" onclick="showPage('favorites')" title="My Watchlist">
+                    <i class="fas fa-heart"></i>
+                    <span class="badge" id="favoritesCount">0</span>
+                </button>
+                <button class="nav-btn" onclick="toggleTheme()" title="Toggle Theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Loading Spinner -->
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+        <p>Loading amazing movies for you...</p>
+    </div>
+
+    <!-- Home Page -->
+    <div id="home-page" class="page active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>Discover. Watch. Love.</h1>
+                <p>Your ultimate destination for movie discovery. Explore thousands of films, create your personal watchlist, and never miss a masterpiece.</p>
+                
+                <div class="hero-search">
+                    <div class="search-box">
+                        <input type="text" id="heroSearch" placeholder="What movie are you in the mood for today?">
+                        <button class="search-btn" onclick="performSearch()">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">10,000+</span>
+                        <span class="stat-label">Movies</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">500K+</span>
+                        <span class="stat-label">Reviews</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">99%</span>
+                        <span class="stat-label">Satisfaction</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Movies -->
+        <section class="container">
+            <h2 class="section-title">🎬 Featured This Month</h2>
+            <div class="featured-slider" id="featuredSlider">
+                <!-- Featured movies loaded by JS -->
+            </div>
+        </section>
+
+        <!-- Trending Now -->
+        <section class="trending-section">
+            <div class="container">
+                <h2 class="section-title">🔥 Trending Now</h2>
+                <div class="movies-grid" id="trendingMovies"></div>
+            </div>
+        </section>
+
+        <!-- Popular Categories -->
+        <section class="container">
+            <h2 class="section-title">📂 Browse Categories</h2>
+            <div class="categories-grid" id="categories"></div>
+        </section>
+
+        <!-- Top Rated -->
+        <section class="container">
+            <h2 class="section-title">⭐ Top Rated Movies of All Time</h2>
+            <div class="movies-grid" id="topRatedMovies"></div>
+        </section>
+
+        <!-- Coming Soon -->
+        <section class="container">
+            <h2 class="section-title">🎭 Coming Soon to Theaters</h2>
+            <div class="movies-grid" id="comingSoonMovies"></div>
+        </section>
+
+        <!-- Stats -->
+        <div class="container">
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <div class="stat-value">4.8</div>
+                    <div class="stat-label">App Rating</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">2M+</div>
+                    <div class="stat-label">Active Users</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">50K+</div>
+                    <div class="stat-label">Daily Searches</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">24/7</div>
+                    <div class="stat-label">Updated Content</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Results Page -->
+    <div id="search-page" class="page">
+        <div class="container">
+            <button class="back-btn" onclick="showPage('home')">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </button>
+            
+            <div class="search-header">
+                <h1 class="section-title">🔍 Search Results</h1>
+                <p id="searchCount" style="color: var(--text-secondary); font-size: 1.2rem;">Searching across our database...</p>
+            </div>
+            
+            <div class="filters-container">
+                <h3 style="margin-bottom: 25px; color: var(--text-primary);">Refine Your Search</h3>
+                <div class="filters">
+                    <div class="filter-group">
+                        <label for="genreFilter">Genre</label>
+                        <select class="filter-select" id="genreFilter" onchange="applyFilters()">
+                            <option value="">All Genres</option>
+                            <option value="action">Action</option>
+                            <option value="drama">Drama</option>
+                            <option value="comedy">Comedy</option>
+                            <option value="sci-fi">Sci-Fi</option>
+                            <option value="horror">Horror</option>
+                            <option value="romance">Romance</option>
+                            <option value="thriller">Thriller</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="yearFilter">Release Year</label>
+                        <select class="filter-select" id="yearFilter" onchange="applyFilters()">
+                            <option value="">Any Year</option>
+                            <option value="2023">2023</option>
+                            <option value="2022">2022</option>
+                            <option value="2021">2021</option>
+                            <option value="2020">2020</option>
+                            <option value="2019">2019</option>
+                            <option value="2018">2018</option>
+                            <option value="2010-2017">2010-2017</option>
+                            <option value="2000-2009">2000-2009</option>
+                            <option value="1990-1999">1990-1999</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="ratingFilter">Minimum Rating</label>
+                        <select class="filter-select" id="ratingFilter" onchange="applyFilters()">
+                            <option value="0">Any Rating</option>
+                            <option value="7">7+ ⭐</option>
+                            <option value="8">8+ ⭐</option>
+                            <option value="9">9+ ⭐</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="sortFilter">Sort By</label>
+                        <select class="filter-select" id="sortFilter" onchange="applyFilters()">
+                            <option value="relevance">Relevance</option>
+                            <option value="rating">Highest Rated</option>
+                            <option value="year">Newest First</option>
+                            <option value="popularity">Most Popular</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="movies-grid" id="searchResults"></div>
+            
+            <div class="pagination">
+                <button class="page-btn" onclick="changePage(-1)"><i class="fas fa-chevron-left"></i></button>
+                <button class="page-btn active">1</button>
+                <button class="page-btn" onclick="changePage(1)">2</button>
+                <button class="page-btn" onclick="changePage(2)">3</button>
+                <button class="page-btn" onclick="changePage(3)">4</button>
+                <button class="page-btn" onclick="changePage(4)">5</button>
+                <button class="page-btn" onclick="changePage(1)"><i class="fas fa-chevron-right"></i></button>
+            </div>
+            
+            <div class="empty-state" id="noResults" style="display: none;">
+                <i class="fas fa-search"></i>
+                <h3>No movies found matching your search</h3>
+                <p>Try adjusting your filters or search for something different</p>
+                <button class="btn btn-primary" onclick="showPage('home')" style="margin-top: 30px;">
+                    <i class="fas fa-home"></i> Back to Homepage
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Movie Details Page -->
+    <div id="movie-details-page" class="page">
+        <div class="container">
+            <button class="back-btn" onclick="goBack()">
+                <i class="fas fa-arrow-left"></i> Back to Previous
+            </button>
+            
+            <div class="movie-details" id="movieDetails">
+                <!-- Movie details loaded by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Favorites Page -->
+    <div id="favorites-page" class="page">
+        <div class="page-header">
+            <div class="container">
+                <h1 class="section-title">❤️ My Personal Watchlist</h1>
+                <p style="color: var(--text-secondary); font-size: 1.2rem; max-width: 600px;">
+                    Your curated collection of favorite movies. Add more by clicking the heart icon on any movie.
+                </p>
+            </div>
+        </div>
+        
+        <div class="container">
+            <div class="filters" style="margin-bottom: 40px;">
+                <div class="filter-group">
+                    <label for="sortFavorites">Sort By</label>
+                    <select class="filter-select" id="sortFavorites" onchange="sortFavorites()">
+                        <option value="date">Recently Added</option>
+                        <option value="rating">Highest Rated</option>
+                        <option value="title">Alphabetical (A-Z)</option>
+                        <option value="year">Release Year</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="movies-grid" id="favoritesList"></div>
+            
+            <div class="empty-state" id="emptyFavorites">
+                <i class="fas fa-heart"></i>
+                <h3>Your watchlist is waiting to be filled!</h3>
+                <p>Start exploring our vast collection and add movies that catch your eye.</p>
+                <div style="display: flex; gap: 15px; margin-top: 30px; justify-content: center; flex-wrap: wrap;">
+                    <button class="btn btn-primary" onclick="showPage('home')">
+                        <i class="fas fa-fire"></i> Browse Trending
+                    </button>
+                    <button class="btn btn-secondary" onclick="showPage('categories')">
+                        <i class="fas fa-th-large"></i> Explore Categories
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Categories Page -->
+    <div id="categories-page" class="page">
+        <div class="page-header">
+            <div class="container">
+                <h1 class="section-title">🎭 Browse by Genre</h1>
+                <p style="color: var(--text-secondary); font-size: 1.2rem; max-width: 600px;">
+                    Explore movies organized by genre. Find exactly what you're in the mood for.
+                </p>
+            </div>
+        </div>
+        
+        <div class="container">
+            <div class="categories-grid" id="categoryGrid">
+                <!-- Categories loaded by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo" style="margin-bottom: 20px;">
+                        <i class="fas fa-film"></i>
+                        <span>NextGenTV</span>
+                    </div>
+                    <p style="margin-bottom: 25px; color: var(--text-secondary);">
+                        The ultimate movie discovery platform. Find, watch, and fall in love with cinema all over again.
+                    </p>
+                    <div class="newsletter">
+                        <h4 style="margin-bottom: 15px;">Stay Updated</h4>
+                        <input type="email" placeholder="Your email address" id="newsletterEmail">
+                        <button class="btn btn-primary" style="width: 100%;" onclick="subscribeNewsletter()">
+                            <i class="fas fa-paper-plane"></i> Subscribe
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <div class="footer-links">
+                        <a href="#" onclick="showPage('home')"><i class="fas fa-home"></i> Home</a>
+                        <a href="#" onclick="showPage('categories')"><i class="fas fa-th-large"></i> Categories</a>
+                        <a href="#" onclick="showPage('favorites')"><i class="fas fa-heart"></i> My Watchlist</a>
+                        <a href="#" onclick="showPage('search')"><i class="fas fa-search"></i> Search</a>
+                        <a href="#" onclick="showTrending()"><i class="fas fa-fire"></i> Trending</a>
+                        <a href="#" onclick="showTopRated()"><i class="fas fa-star"></i> Top Rated</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Popular Genres</h4>
+                    <div class="footer-links">
+                        <a href="#" onclick="showCategory('action')"><i class="fas fa-explosion"></i> Action</a>
+                        <a href="#" onclick="showCategory('drama')"><i class="fas fa-masks-theater"></i> Drama</a>
+                        <a href="#" onclick="showCategory('comedy')"><i class="fas fa-laugh"></i> Comedy</a>
+                        <a href="#" onclick="showCategory('sci-fi')"><i class="fas fa-rocket"></i> Sci-Fi</a>
+                        <a href="#" onclick="showCategory('horror')"><i class="fas fa-ghost"></i> Horror</a>
+                        <a href="#" onclick="showCategory('romance')"><i class="fas fa-heart"></i> Romance</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Connect With Us</h4>
+                    <p style="color: var(--text-secondary); margin-bottom: 25px;">
+                        Follow us for daily movie recommendations, updates, and community discussions.
+                    </p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2024 NextGenTV. All movie data and images are for demonstration purposes.</p>
+                <div style="display: flex; gap: 20px; margin-top: 10px;">
+                    <a href="#" style="color: var(--text-secondary); text-decoration: none;">Privacy Policy</a>
+                    <a href="#" style="color: var(--text-secondary); text-decoration: none;">Terms of Service</a>
+                    <a href="#" style="color: var(--text-secondary); text-decoration: none;">Cookie Policy</a>
+                    <a href="#" style="color: var(--text-secondary); text-decoration: none;">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // ===== EXTENSIVE MOVIE DATABASE =====
+        const MOVIES = [
+            {
+                id: 1,
+                title: "Inception",
+                year: 2010,
+                rating: 8.8,
+                duration: "2h 28m",
+                genre: ["Action", "Sci-Fi", "Thriller"],
+                description: "A thief who steals corporate secrets through dream-sharing technology is given the inverse task of planting an idea into the mind of a C.E.O.",
+                director: "Christopher Nolan",
+                cast: ["Leonardo DiCaprio", "Joseph Gordon-Levitt", "Ellen Page", "Tom Hardy", "Ken Watanabe", "Cillian Murphy"],
+                poster: "https://m.media-amazon.com/images/M/MV5BMjAxMzY3NjcxNF5BMl5BanBnXkFtZTcwNTI5OTM0Mw@@._V1_FMjpg_UX1000_.jpg",
+                backdrop: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80",
+                featured: true,
+                trending: true,
+                topRated: true,
+                budget: "$160 million",
+                revenue: "$836.8 million",
+                awards: ["4 Oscars", "4 BAFTAs"],
+                tagline: "Your mind is the scene of the crime."
+            },
+            {
+                id: 2,
+                title: "The Dark Knight",
+                year: 2008,
+                rating: 9.0,
+                duration: "2h 32m",
+                genre: ["Action", "Crime", "Drama"],
+                description: "When the menace known as the Joker wreaks havoc and chaos on the people of Gotham, Batman must accept one of the greatest psychological and physical tests of his ability to fight injustice.",
+                director: "Christopher Nolan",
+                cast: ["Christian Bale", "Heath Ledger", "Aaron Eckhart", "Michael Caine", "Gary Oldman", "Maggie Gyllenhaal"],
+                poster: "https://m.media-amazon.com/images/M/MV5BMTMxNTMwODM0NF5BMl5BanBnXkFtZTcwODAyMTk2Mw@@._V1_FMjpg_UX1000_.jpg",
+                backdrop: "https://images.unsplash.com/photo-1635805737707-575885ab0820?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80",
+                featured: true,
+                trending: true,
+                topRated: true,
+                budget: "$185 million",
+                revenue: "$1.005 billion",
+                awards: ["2 Oscars", "3 BAFTAs"],
+                tagline: "Why So Serious?"
+            },
+            {
+                id: 3,
+                title: "Parasite",
+                year: 2019,
+                rating: 8.6,
+                duration: "2h 12m",
+                genre: ["Comedy", "Drama", "Thriller"],
+                description: "Greed and class discrimination threaten the newly formed symbiotic relationship between the wealthy Park family and the destitute Kim clan.",
+                director: "Bong Joon Ho",
+                cast: ["Song Kang-ho", "Lee Sun-kyun", "Cho Yeo-jeong", "Choi Woo-shik", "Park So-dam", "Jang Hye-jin"],
+                poster: "https://m.media-amazon.com/images/M/MV5BYWZjMjk3ZTItODQ2ZC00NTY5LWE0ZDYtZTI3MjcwN2Q5NTVkXkEyXkFqcGdeQXVyODk4OTc3MTY@._V1_FMjpg_UX1000_.jpg",
+                featured: true,
+                trending: true,
+                topRated: true,
+                budget: "$11.4 million",
+                revenue: "$263.1 million",
+                awards: ["4 Oscars", "Palme d'Or"],
+                tagline: "Act like you own the place."
+            },
+            {
+                id: 4,
+                title: "Interstellar",
+                year: 2014,
+                rating: 8.6,
+                duration: "2h 49m",
+                genre: ["Adventure", "Drama", "Sci-Fi"],
+                description: "A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival.",
+                director: "Christopher Nolan",
+                cast: ["Matthew McConaughey", "Anne Hathaway", "Jessica Chastain", "Michael Caine", "Matt Damon", "Casey Affleck"],
+                poster: "https://m.media-amazon.com/images/M/MV5BZjdkOTU3MDktN2IxOS00OGEyLWFmMjktY2FiMmZkNWIyODZiXkEyXkFqcGdeQXVyMTMxODk2OTU@._V1_FMjpg_UX1000_.jpg",
+                backdrop: "https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80",
+                featured: true,
+                trending: true,
+                topRated: true,
+                budget: "$165 million",
+                revenue: "$701.8 million",
+                awards: ["1 Oscar", "1 BAFTA"],
+                tagline: "Mankind was born on Earth. It was never meant to die here."
+            },
+            {
+                id: 5,
+                title: "The Shawshank Redemption",
+                year: 1994,
+                rating: 9.3,
+                duration: "2h 22m",
+                genre: ["Drama"],
+                description: "Two imprisoned men bond over a number of years, finding solace and eventual redemption through acts of common decency.",
+                director: "Frank Darabont",
+                cast: ["Tim Robbins", "Morgan Freeman", "Bob Gunton", "William Sadler", "Clancy Brown", "Gil Bellows"],
+                poster: "https://m.media-amazon.com/images/M/MV5BNDE3ODcxYzMtY2YzZC00NmNlLWJiNDMtZDViZWM2MzIxZDYwXkEyXkFqcGdeQXVyNjAwNDUxODI@._V1_FMjpg_UX1000_.jpg",
+                featured: true,
+                trending: false,
+                topRated: true,
+                budget: "$25 million",
+                revenue: "$58.3 million",
+                awards: ["7 Oscar nominations"],
+                tagline: "Fear can hold you prisoner. Hope can set you free."
+            },
+            {
+                id: 6,
+                title: "Pulp Fiction",
+                year: 1994,
+                rating: 8.9,
+                duration: "2h 34m",
+                genre: ["Crime", "Drama"],
+                description: "The lives of two mob hitmen, a boxer, a gangster and his wife intertwine in four tales of violence and redemption.",
+                director: "Quentin Tarantino",
+                cast: ["John Travolta", "Uma Thurman", "Samuel L. Jackson", "Bruce Willis", "Ving Rhames", "Tim Roth"],
+                poster: "https://m.media-amazon.com/images/M/MV5BNGNhMDIzZTUtNTBlZi00MTRlLWFjM2ItYzViMjE3YzI5MjljXkEyXkFqcGdeQXVyNzkwMjQ5NzM@._V1_FMjpg_UX1000_.jpg",
+                featured: false,
+                trending: true,
+                topRated: true,
+                budget: "$8.5 million",
+                revenue: "$213.9 million",
+                awards: ["1 Oscar", "Palme d'Or"],
+                tagline: "You won't know the facts until you've seen the fiction."
+            },
+            {
+                id: 7,
+                title: "The Godfather",
+                year: 1972,
+                rating: 9.2,
+                duration: "2h 55m",
+                genre: ["Crime", "Drama"],
+                description: "The aging patriarch of an organized crime dynasty transfers control of his clandestine empire to his reluctant son.",
+                director: "Francis Ford Coppola",
+                cast: ["Marlon Brando", "Al Pacino", "James Caan", "Diane Keaton", "Robert Duvall", "Talia Shire"],
+                poster: "https://m.media-amazon.com/images/M/MV5BM2MyNjYxNmUtYTAwNi00MTYxLWJmNWYtYzZlODY3ZTk3OTFlXkEyXkFqcGdeQXVyNzkwMjQ5NzM@._V1_FMjpg_UX1000_.jpg",
+                featured: false,
+                trending: false,
+                topRated: true,
+                budget: "$6 million",
+                revenue: "$250 million",
+                awards: ["3 Oscars", "5 Golden Globes"],
+                tagline: "An offer you can't refuse."
+            },
+            {
+                id: 8,
+                title: "Avengers: Endgame",
+                year: 2019,
+                rating: 8.4,
+                duration: "3h 1m",
+                genre: ["Action", "Adventure", "Drama"],
+                description: "After the devastating events of Infinity War, the Avengers assemble once more to reverse Thanos' actions and restore balance to the universe.",
+                director: "Anthony Russo, Joe Russo",
+                cast: ["Robert Downey Jr.", "Chris Evans", "Mark Ruffalo", "Chris Hemsworth", "Scarlett Johansson", "Jeremy Renner"],
+                poster: "https://m.media-amazon.com/images/M/MV5BMTc5MDE2ODcwNV5BMl5BanBnXkFtZTgwMzI2NzQ2NzM@._V1_FMjpg_UX1000_.jpg",
+                featured: true,
+                trending: true,
+                topRated: false,
+                budget: "$356 million",
+                revenue: "$2.798 billion",
+                awards: ["1 Oscar nomination"],
+                tagline: "Avenge the fallen."
+            },
+            {
+                id: 9,
+                title: "Spider-Man: No Way Home",
+                year: 2021,
+                rating: 8.2,
+                duration: "2h 28m",
+                genre: ["Action", "Adventure", "Fantasy"],
+                description: "With Spider-Man's identity now revealed, Peter asks Doctor Strange for help. When a spell goes wrong, dangerous foes from other worlds start to appear.",
+                director: "Jon Watts",
+                cast: ["Tom Holland", "Zendaya", "Benedict Cumberbatch", "Jacob Batalon", "Willem Dafoe", "Alfred Molina"],
+                poster: "https://m.media-amazon.com/images/M/MV5BZWMyYzFjYTYtNTRjYi00OGExLWE2YzgtOGRmYjAxZTU3NzBiXkEyXkFqcGdeQXVyMzQ0MzA0NTM@._V1_FMjpg_UX1000_.jpg",
+                featured: false,
+                trending: true,
+                topRated: false,
+                budget: "$200 million",
+                revenue: "$1.916 billion",
+                awards: ["1 Oscar nomination"],
+                tagline: "The Multiverse unleashed."
+            },
+            {
+                id: 10,
+                title: "The Matrix",
+                year: 1999,
+                rating: 8.7,
+                duration: "2h 16m",
+                genre: ["Action", "Sci-Fi"],
+                description: "A computer hacker learns from mysterious rebels about the true nature of his reality and his role in the war against its controllers.",
+                director: "Lana Wachowski, Lilly Wachowski",
+                cast: ["Keanu Reeves", "Laurence Fishburne", "Carrie-Anne Moss", "Hugo Weaving", "Joe Pantoliano", "Gloria Foster"],
+                poster: "https://m.media-amazon.com/images/M/MV5BNzQzOTk3OTAtNDQ0Zi00ZTVkLWI0MTEtMDllZjNkYzNjNTc4L2ltYWdlXkEyXkFqcGdeQXVyNjU0OTQ0OTY@._V1_FMjpg_UX1000_.jpg",
+                featured: true,
+                trending: false,
+                topRated: true,
+                budget: "$63 million",
+                revenue: "$467.2 million",
+                awards: ["4 Oscars", "2 BAFTAs"],
+                tagline: "Reality is a thing of the past."
+            },
+            {
+                id: 11,
+                title: "Dune",
+                year: 2021,
+                rating: 8.0,
+                duration: "2h 35m",
+                genre: ["Action", "Adventure", "Drama"],
+                description: "Feature adaptation of Frank Herbert's science fiction novel about the son of a noble family entrusted with the protection of the most valuable asset and most vital element in the galaxy.",
+                director: "Denis Villeneuve",
+                cast: ["Timothée Chalamet", "Rebecca Ferguson", "Zendaya", "Oscar Isaac", "Josh Brolin", "Jason Momoa"],
+                poster: "https://m.media-amazon.com/images/M/MV5BN2FjNmEyNWMtYzM0ZS00NjIyLTg5YzYtYThlMGVjNzE1OGViXkEyXkFqcGdeQXVyMTkxNjUyNQ@@._V1_FMjpg_UX1000_.jpg",
+                featured: false,
+                trending: true,
+                topRated: false,
+                budget: "$165 million",
+                revenue: "$402 million",
+                awards: ["6 Oscars", "1 BAFTA"],
+                tagline: "A mythic and emotionally charged hero's journey."
+            },
+            {
+                id: 12,
+                title: "Everything Everywhere All at Once",
+                year: 2022,
+                rating: 7.8,
+                duration: "2h 19m",
+                genre: ["Action", "Adventure", "Comedy"],
+                description: "An aging Chinese immigrant is swept up in an insane adventure, where she alone can save the world by exploring other universes connecting with the lives she could have led.",
+                director: "Daniel Kwan, Daniel Scheinert",
+                cast: ["Michelle Yeoh", "Stephanie Hsu", "Ke Huy Quan", "Jamie Lee Curtis", "James Hong", "Tallie Medel"],
+                poster: "https://m.media-amazon.com/images/M/MV5BYTdiOTIyZTQtNmQ1OS00NjZlLWIyMTgtYzk5Y2M3ZDVmMDk1XkEyXkFqcGdeQXVyMTAzMDg4NzU0._V1_FMjpg_UX1000_.jpg",
+                featured: true,
+                trending: true,
+                topRated: false,
+                budget: "$25 million",
+                revenue: "$141.2 million",
+                awards: ["7 Oscars", "2 Golden Globes"],
+                tagline: "The universe is so much bigger than you realize."
+            },
+            {
+                id: 13,
+                title: "La La Land",
+                year: 2016,
+                rating: 8.0,
+                duration: "2h 8m",
+                genre: ["Comedy", "Drama", "Music"],
+                description: "While navigating their careers in Los Angeles, a pianist and an actress fall in love while attempting to reconcile their aspirations for the future.",
+                director: "Damien Chazelle",
+                cast: ["Ryan Gosling", "Emma Stone", "John Legend", "Rosemarie DeWitt", "J.K. Simmons", "Finn Wittrock"],
+                poster: "https://m.media-amazon.com/images/M/MV5BMzUzNDM2NzM2MV5BMl5BanBnXkFtZTgwNTM3NTg4OTE@._V1_FMjpg_UX1000_.jpg",
+                featured: false,
+                trending: false,
+                topRated: false,
+                budget: "$30 million",
+                revenue: "$447.1 million",
+                awards: ["6 Oscars", "7 Golden Globes"],
+                tagline: "Here's to the fools who dream."
+            },
+            {
+                id: 14,
+                title: "Get Out",
+                year: 2017,
+                rating: 7.7,
+                duration: "1h 44m",
+                genre: ["Horror", "Mystery", "Thriller"],
+                description: "A young African-American visits his white girlfriend's parents for the weekend, where his simmering uneasiness about their reception of him eventually reaches a boiling point.",
+                director: "Jordan Peele",
+                cast: ["Daniel Kaluuya", "Allison Williams", "Bradley Whitford", "Catherine Keener", "Lil Rel Howery", "Caleb Landry Jones"],
+                poster: "https://m.media-amazon.com/images/M/MV5BMjUxMDQwNjcyNl5BMl5BanBnXkFtZTgwNzcwMzc0MTI@._V1_FMjpg_UX1000_.jpg",
+                featured: false,
+                trending: false,
+                topRated: false,
+                budget: "$4.5 million",
+                revenue: "$255.4 million",
+                awards: ["1 Oscar", "2 BAFTAs"],
+                tagline: "Just because you're invited, doesn't mean you're welcome."
+            },
+            {
+                id: 15,
+                title: "Joker",
+                year: 2019,
+                rating: 8.4,
+                duration: "2h 2m",
+                genre: ["Crime", "Drama", "Thriller"],
+                description: "In Gotham City, mentally troubled comedian Arthur Fleck is disregarded and mistreated by society. He then embarks on a downward spiral of revolution and bloody crime.",
+                director: "Todd Phillips",
+                cast: ["Joaquin Phoenix", "Robert De Niro", "Zazie Beetz", "Frances Conroy", "Brett Cullen", "Shea Whigham"],
+                poster: "https://m.media-amazon.com/images/M/MV5BNGVjNWI4ZGUtNzE0MS00YTJmLWE0ZDctN2ZiYTk2YmI3NTYyXkEyXkFqcGdeQXVyMTkxNjUyNQ@@._V1_FMjpg_UX1000_.jpg",
+                featured: false,
+                trending: true,
+                topRated: true,
+                budget: "$55 million",
+                revenue: "$1.074 billion",
+                awards: ["2 Oscars", "2 Golden Globes"],
+                tagline: "Put on a happy face."
+            },
+            {
+                id: 16,
+                title: "The Social Network",
+                year: 2010,
+                rating: 7.7,
+                duration: "2h",
+                genre: ["Biography", "Drama"],
+                description: "As Harvard student Mark Zuckerberg creates the social networking site that would become Facebook, he is sued by the twins who claimed he stole their idea.",
+                director: "David Fincher",
+                cast: ["Jesse Eisenberg", "Andrew Garfield", "Justin Timberlake", "Armie Hammer", "Rooney Mara", "Brenda Song"],
+                poster: "https://m.media-amazon.com/images/M/MV5BOGUyZDUxZjEtMmIzMC00MzlmLTg4MGItZWJmMzBhZjE0Mjc1XkEyXkFqcGdeQXVyMTMxODk2OTU@._V1_FMjpg_UX1000_.jpg",
+                featured: false,
+                trending: false,
+                topRated: false,
+                budget: "$40 million",
+                revenue: "$224.9 million",
+                awards: ["3 Oscars", "4 Golden Globes"],
+                tagline: "You don't get to 500 million friends without making a few enemies."
+            },
+            {
+                id: 17,
+                title: "Black Panther",
+                year: 2018,
+                rating: 7.3,
+                duration: "2h 14m",
+                genre: ["Action", "Adventure", "Sci-Fi"],
+                description: "T'Challa, heir to the hidden but advanced kingdom of Wakanda, must step forward to lead his people into a new future and must confront a challenger from his country's past.",
+                director: "Ryan Coogler",
+                cast: ["Chadwick Boseman", "Michael B. Jordan", "Lupita Nyong'o", "Danai Gurira", "Martin Freeman", "Letitia Wright"],
+                poster: "https://m.media-amazon.com/images/M/MV5BMTg1MTY2MjYzNV5BMl5BanBnXkFtZTgwMTc4NTMwNDI@._V1_FMjpg_UX1000_.jpg",
+                featured: false,
+                trending: false,
+                topRated: false,
+                budget: "$200 million",
+                revenue: "$1.348 billion",
+                awards: ["3 Oscars", "1 Golden Globe"],
+                tagline: "Long live the king."
+            },
+            {
+                id: 18,
+                title: "The Grand Budapest Hotel",
+                year: 2014,
+                rating: 8.1,
+                duration: "1h 39m",
+                genre: ["Adventure", "Comedy", "Crime"],
+                description: "A writer encounters the owner of an aging high-class hotel, who tells him of his early years serving as a lobby boy in the hotel's glorious years under an exceptional concierge.",
+                director: "Wes Anderson",
+                cast: ["Ralph Fiennes", "F. Murray Abraham", "Mathieu Amalric", "Adrien Brody", "Willem Dafoe", "Jeff Goldblum"],
+                poster: "https://m.media-amazon.com/images/M/MV5BMzM5NjUxOTEyMl5BMl5BanBnXkFtZTgwNjEyMDM0MDE@._V1_FMjpg_UX1000_.jpg",
+                featured: false,
+                trending: false,
+                topRated: true,
+                budget: "$25 million",
+                revenue: "$174.6 million",
+                awards: ["4 Oscars", "3 BAFTAs"],
+                tagline: "A perfect holiday, mixed with murder."
+            },
+            {
+                id: 19,
+                title: "Whiplash",
+                year: 2014,
+                rating: 8.5,
+                duration: "1h 46m",
+                genre: ["Drama", "Music"],
+                description: "A promising young drummer enrolls at a cut-throat music conservatory where his dreams of greatness are mentored by an instructor who will stop at nothing to realize a student's potential.",
+                director: "Damien Chazelle",
+                cast: ["Miles Teller", "J.K. Simmons", "Paul Reiser", "Melissa Benoist", "Austin Stowell", "Nate Lang"],
+                poster: "https://m.media-amazon.com/images/M/MV5BOTA5NDZlZGUtMjAxOS00YTRkLTkwYmMtYWQ0NWEwZDZiNjEzXkEyXkFqcGdeQXVyMTMxODk2OTU@._V1_FMjpg_UX1000_.jpg",
+                featured: false,
+                trending: false,
+                topRated: true,
+                budget: "$3.3 million",
+                revenue: "$49 million",
+                awards: ["3 Oscars", "2 BAFTAs"],
+                tagline: "The road to greatness can take you to the edge."
+            },
+            {
+                id: 20,
+                title: "The Revenant",
+                year: 2015,
+                rating: 8.0,
+                duration: "2h 36m",
+                genre: ["Action", "Adventure", "Drama"],
+                description: "A frontiersman on a fur trading expedition in the 1820s fights for survival after being mauled by a bear and left for dead by members of his own hunting team.",
+                director: "Alejandro G. Iñárritu",
+                cast: ["Leonardo DiCaprio", "Tom Hardy", "Domhnall Gleeson", "Will Poulter", "Forrest Goodluck", "Paul Anderson"],
+                poster: "https://m.media-amazon.com/images/M/MV5BMDE5OWMzM2QtOTU2ZS00NzAyLWI2MDEtOTRlYjIxZGM0OWRjXkEyXkFqcGdeQXVyODE5NzE3OTE@._V1_FMjpg_UX1000_.jpg",
+                featured: false,
+                trending: false,
+                topRated: false,
+                budget: "$135 million",
+                revenue: "$533 million",
+                awards: ["3 Oscars", "3 BAFTAs"],
+                tagline: "Blood lost. Life found."
+            },
+            {
+                id: 21,
+                title: "Mad Max: Fury Road",
+                year: 2015,
+                rating: 8.1,
+                duration: "2h",
+                genre: ["Action", "Adventure", "Sci-Fi"],
+                description: "In a post-apocalyptic wasteland, a woman rebels against a tyrannical ruler in search for her homeland with the aid of a group of female prisoners, a psychotic worshiper, and a drifter named Max.",
+                director: "George Miller",
+                cast: ["Tom Hardy", "Charlize Theron", "Nicholas Hoult", "Zoë Kravitz", "Rosie Huntington-Whiteley", "Riley Keough"],
+                poster: "https://m.media-amazon.com/images/M/MV5BN2EwM2I5OWMtMGQyMi00Zjg1LWJkNTctZTdjYTA4OGUwZjMyXkEyXkFqcGdeQXVyMTMxODk2OTU@._V1_FMjpg_UX1000_.jpg",
+                featured: true,
+                trending: false,
+                topRated: true,
+                budget: "$150 million",
+                revenue: "$375.6 million",
+                awards: ["6 Oscars", "4 BAFTAs"],
+                tagline: "What a lovely day."
+            },
+            {
+                id: 22,
+                title: "The Wolf of Wall Street",
+                year: 2013,
+                rating: 8.2,
+                duration: "3h",
+                genre: ["Biography", "Comedy", "Crime"],
+                description: "Based on the true story of Jordan Belfort, from his rise to a wealthy stock-broker living the high life to his fall involving crime, corruption and the federal government.",
+                director: "Martin Scorsese",
+                cast: ["Leonardo DiCaprio", "Jonah Hill", "Margot Robbie", "Matthew McConaughey", "Kyle Chandler", "Rob Reiner"],
+                poster: "https://m.media-amazon.com/images/M/MV5BMjIxMjgxNTk0MF5BMl5BanBnXkFtZTgwNjIyOTg2MDE@._V1_FMjpg_UX1000_.jpg",
+                featured: false,
+                trending: true,
+                topRated: false,
+                budget: "$100 million",
+                revenue: "$392 million",
+                awards: ["5 Oscar nominations", "2 Golden Globes"],
+                tagline: "Earn. Spend. Party."
+            },
+            {
+                id: 23,
+                title: "Once Upon a Time in Hollywood",
+                year: 2019,
+                rating: 7.6,
+                duration: "2h 41m",
+                genre: ["Comedy", "Drama"],
+                description: "A faded television actor and his stunt double strive to achieve fame and success in the film industry during the final years of Hollywood's Golden Age in 1969 Los Angeles.",
+                director: "Quentin Tarantino",
+                cast: ["Leonardo DiCaprio", "Brad Pitt", "Margot Robbie", "Emile Hirsch", "Margaret Qualley", "Timothy Olyphant"],
+                poster: "https://m.media-amazon.com/images/M/MV5BOTg4ZTNkZmUtMzNlZi00YmFjLTk1MmUtNWQwNTM0YjcyNTNkXkEyXkFqcGdeQXVyNjg2NjQwMDQ@._V1_FMjpg_UX1000_.jpg",
+                featured: false,
+                trending: false,
+                topRated: false,
+                budget: "$90 million",
+                revenue: "$377.6 million",
+                awards: ["2 Oscars", "1 Golden Globe"],
+                tagline: "In this town, it can all change in a day."
+            },
+            {
+                id: 24,
+                title: "The Irishman",
+                year: 2019,
+                rating: 7.8,
+                duration: "3h 29m",
+                genre: ["Biography", "Crime", "Drama"],
+                description: "An old man recalls his time painting houses for his friend, Jimmy Hoffa, through the 1950-70s.",
+                director: "Martin Scorsese",
+                cast: ["Robert De Niro", "Al Pacino", "Joe Pesci", "Harvey Keitel", "Ray Romano", "Bobby Cannavale"],
+                poster: "https://m.media-amazon.com/images/M/MV5BMGUyM2ZiZmUtMWY0OC00NTQ4LThkOGUtNjY2NjkzMDJiMWMwXkEyXkFqcGdeQXVyMzY0MTE3NzU@._V1_FMjpg_UX1000_.jpg",
+                featured: false,
+                trending: false,
+                topRated: false,
+                budget: "$159 million",
+                revenue: "$8 million",
+                awards: ["10 Oscar nominations", "1 BAFTA"],
+                tagline: "His story changed history."
+            },
+            {
+                id: 25,
+                title: "Blade Runner 2049",
+                year: 2017,
+                rating: 8.0,
+                duration: "2h 44m",
+                genre: ["Action", "Drama", "Mystery"],
+                description: "Young Blade Runner K's discovery of a long-buried secret leads him to track down former Blade Runner Rick Deckard, who's been missing for thirty years.",
+                director: "Denis Villeneuve",
+                cast: ["Ryan Gosling", "Harrison Ford", "Ana de Armas", "Sylvia Hoeks", "Robin Wright", "Jared Leto"],
+                poster: "https://m.media-amazon.com/images/M/MV5BNzA1Njg4NzYxOV5BMl5BanBnXkFtZTgwODk5NjU3MzI@._V1_FMjpg_UX1000_.jpg",
+                featured: false,
+                trending: false,
+                topRated: true,
+                budget: "$150 million",
+                revenue: "$259.2 million",
+                awards: ["2 Oscars", "5 BAFTAs"],
+                tagline: "The key to the future is finally unearthed."
+            }
+        ];
+
+        // ===== COMING SOON MOVIES =====
+        const COMING_SOON_MOVIES = [
+            {
+                id: 101,
+                title: "Dune: Part Two",
+                year: 2024,
+                rating: 0,
+                duration: "2h 46m",
+                genre: ["Action", "Adventure", "Drama"],
+                description: "Paul Atreides unites with Chani and the Fremen while seeking revenge against the conspirators who destroyed his family.",
+                director: "Denis Villeneuve",
+                cast: ["Timothée Chalamet", "Zendaya", "Rebecca Ferguson", "Josh Brolin", "Austin Butler", "Florence Pugh"],
+                poster: "https://m.media-amazon.com/images/M/MV5BODI0YjNhNjUtYzE2MC00ZDI1LWE3OTgtODc1MzY2NGQ0ZGVmXkEyXkFqcGdeQXVyMDM2NDM2MQ@@._V1_FMjpg_UX1000_.jpg",
+                releaseDate: "March 1, 2024",
+                tagline: "Long live the fighters."
+            },
+            {
+                id: 102,
+                title: "The Batman Part II",
+                year: 2025,
+                rating: 0,
+                duration: "TBA",
+                genre: ["Action", "Crime", "Drama"],
+                description: "Sequel to the 2022 film 'The Batman', continuing the story of Bruce Wayne's early years as the Dark Knight.",
+                director: "Matt Reeves",
+                cast: ["Robert Pattinson", "Zoë Kravitz", "Colin Farrell", "Paul Dano", "Andy Serkis", "Jeffrey Wright"],
+                poster: "https://images.unsplash.com/photo-1635805737707-575885ab0820?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+                releaseDate: "October 3, 2025",
+                tagline: "Fear is a tool."
+            },
+            {
+                id: 103,
+                title: "Mission: Impossible 8",
+                year: 2024,
+                rating: 0,
+                duration: "TBA",
+                genre: ["Action", "Adventure", "Thriller"],
+                description: "Eighth installment in the Mission: Impossible series, continuing the story from Mission: Impossible - Dead Reckoning Part One.",
+                director: "Christopher McQuarrie",
+                cast: ["Tom Cruise", "Hayley Atwell", "Ving Rhames", "Simon Pegg", "Rebecca Ferguson", "Vanessa Kirby"],
+                poster: "https://images.unsplash.com/photo-1594909122845-11baa439b7bf?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+                releaseDate: "June 28, 2024",
+                tagline: "The end begins."
+            },
+            {
+                id: 104,
+                title: "Wicked",
+                year: 2024,
+                rating: 0,
+                duration: "TBA",
+                genre: ["Adventure", "Drama", "Family"],
+                description: "Based on the Broadway musical, the film tells the story of Elphaba, the future Wicked Witch of the West, and her relationship with Glinda the Good.",
+                director: "Jon M. Chu",
+                cast: ["Cynthia Erivo", "Ariana Grande", "Jonathan Bailey", "Michelle Yeoh", "Jeff Goldblum", "Ethan Slater"],
+                poster: "https://images.unsplash.com/photo-1512070679279-8988d32161be?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+                releaseDate: "November 27, 2024",
+                tagline: "So much happened before Dorothy dropped in."
+            }
+        ];
+
+        // ===== APP STATE =====
+        let currentPage = 'home';
+        let favorites = JSON.parse(localStorage.getItem('nextgentv_favorites')) || [];
+        let currentSearchQuery = '';
+        let currentPageNumber = 1;
+        let totalPages = 1;
+
+        // ===== INITIALIZATION =====
+        document.addEventListener('DOMContentLoaded', function() {
+            loadHomePage();
+            updateFavoritesCount();
+            setupSearch();
+            setupCategories();
+            
+            // Set up theme
+            if (localStorage.getItem('theme') === 'light') {
+                document.documentElement.setAttribute('data-theme', 'light');
+                updateThemeIcon();
+            }
+            
+            // Setup featured slider
+            setupFeaturedSlider();
+        });
+
+        // ===== PAGE MANAGEMENT =====
+        function showPage(pageName) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageName + '-page').classList.add('active');
+            currentPage = pageName;
+            
+            // Load page content
+            if (pageName === 'home') {
+                loadHomePage();
+            } else if (pageName === 'favorites') {
+                loadFavorites();
+            } else if (pageName === 'categories') {
+                loadCategoryPage();
+            }
+        }
+
+        function goBack() {
+            if (currentPage === 'movie-details') {
+                const lastPage = localStorage.getItem('lastPage') || 'home';
+                showPage(lastPage);
+            } else {
+                showPage('home');
+            }
+        }
+
+        // ===== HOME PAGE =====
+        function loadHomePage() {
+            showLoading();
+            
+            // Save current page for back navigation
+            localStorage.setItem('lastPage', 'home');
+            
+            // Load featured movies
+            const featuredMovies = MOVIES.filter(movie => movie.featured);
+            setupFeaturedSliderContent(featuredMovies);
+            
+            // Load trending movies
+            const trendingMovies = MOVIES.filter(movie => movie.trending);
+            displayMovies(trendingMovies, 'trendingMovies');
+            
+            // Load top rated movies
+            const topRatedMovies = MOVIES.filter(movie => movie.topRated)
+                                        .sort((a, b) => b.rating - a.rating)
+                                        .slice(0, 8);
+            displayMovies(topRatedMovies, 'topRatedMovies');
+            
+            // Load coming soon movies
+            displayMovies(COMING_SOON_MOVIES, 'comingSoonMovies');
+            
+            hideLoading();
+        }
+
+        function setupFeaturedSlider() {
+            const slider = document.getElementById('featuredSlider');
+            if (!slider) return;
+            
+            // Add navigation buttons
+            const navHTML = `
+                <button class="slider-nav prev" onclick="slideFeatured(-1)" style="
+                    position: absolute;
+                    left: 10px;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    background: rgba(0,0,0,0.5);
+                    color: white;
+                    border: none;
+                    width: 50px;
+                    height: 50px;
+                    border-radius: 50%;
+                    cursor: pointer;
+                    z-index: 10;
+                    font-size: 1.5rem;
+                ">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="slider-nav next" onclick="slideFeatured(1)" style="
+                    position: absolute;
+                    right: 10px;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    background: rgba(0,0,0,0.5);
+                    color: white;
+                    border: none;
+                    width: 50px;
+                    height: 50px;
+                    border-radius: 50%;
+                    cursor: pointer;
+                    z-index: 10;
+                    font-size: 1.5rem;
+                ">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            `;
+            
+            document.querySelector('.featured-section').insertAdjacentHTML('beforeend', navHTML);
+        }
+
+        function setupFeaturedSliderContent(movies) {
+            const slider = document.getElementById('featuredSlider');
+            if (!slider) return;
+            
+            slider.innerHTML = movies.map(movie => `
+                <div class="featured-movie" onclick="showMovieDetails(${movie.id})">
+                    <img src="${movie.poster}" alt="${movie.title}" class="featured-poster">
+                    <div class="featured-content">
+                        <h3 style="font-size: 1.5rem; margin-bottom: 10px;">${movie.title}</h3>
+                        <div style="display: flex; gap: 15px; margin-bottom: 15px; color: var(--text-secondary);">
+                            <span>${movie.year}</span>
+                            <span class="rating">
+                                <i class="fas fa-star"></i> ${movie.rating}
+                            </span>
+                            <span>${movie.duration}</span>
+                        </div>
+                        <p style="color: var(--text-secondary); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">
+                            ${movie.description}
+                        </p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function slideFeatured(direction) {
+            const slider = document.getElementById('featuredSlider');
+            if (!slider) return;
+            
+            const scrollAmount = 430; // Width of featured movie + gap
+            slider.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
+        }
+
+        // ===== MOVIE DISPLAY =====
+        function displayMovies(movies, containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            
+            if (movies.length === 0) {
+                container.innerHTML = '<div class="empty-state"><h3>No movies found</h3></div>';
+                return;
+            }
+            
+            container.innerHTML = movies.map(movie => `
+                <div class="movie-card" onclick="showMovieDetails(${movie.id})">
+                    ${movie.featured ? '<span class="movie-tag">Featured</span>' : ''}
+                    ${movie.trending ? '<span class="movie-tag" style="background: var(--accent);">Trending</span>' : ''}
+                    ${movie.topRated ? '<span class="movie-tag" style="background: var(--secondary); color: #000;">Top Rated</span>' : ''}
+                    
+                    <button class="favorite-btn ${isFavorite(movie.id) ? 'active' : ''}" 
+                            onclick="event.stopPropagation(); toggleFavorite(${movie.id})">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                    
+                    <img src="${movie.poster}" alt="${movie.title}" class="movie-poster" 
+                         onerror="this.src='https://via.placeholder.com/300x450/333/fff?text=No+Image'">
+                    
+                    <div class="movie-info">
+                        <h3 class="movie-title">${movie.title}</h3>
+                        <div class="movie-meta">
+                            <span>${movie.year}</span>
+                            <span class="rating">
+                                <i class="fas fa-star"></i> ${movie.rating || 'TBA'}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ===== MOVIE DETAILS =====
+        function showMovieDetails(movieId) {
+            // Save current page for back navigation
+            localStorage.setItem('lastPage', currentPage);
+            
+            const movie = MOVIES.find(m => m.id === movieId) || 
+                         COMING_SOON_MOVIES.find(m => m.id === movieId);
+            if (!movie) return;
+            
+            showPage('movie-details');
+            
+            // Get similar movies (same genre)
+            const similarMovies = MOVIES.filter(m => 
+                m.id !== movieId && 
+                m.genre.some(g => movie.genre.includes(g))
+            ).slice(0, 6);
+            
+            document.getElementById('movieDetails').innerHTML = `
+                <div class="detail-poster">
+                    <img src="${movie.poster}" alt="${movie.title}">
+                </div>
+                
+                <div class="detail-content">
+                    <h1>${movie.title} <span style="color: var(--text-secondary); font-weight: 300;">(${movie.year})</span></h1>
+                    
+                    <div class="detail-meta">
+                        <div class="rating-large">
+                            <i class="fas fa-star"></i>
+                            <span>${movie.rating || 'TBA'}</span>
+                            <span style="color: var(--text-secondary); font-size: 1rem;">/10</span>
+                        </div>
+                        <span style="display: flex; align-items: center; gap: 5px;">
+                            <i class="far fa-clock"></i> ${movie.duration}
+                        </span>
+                        <span style="display: flex; align-items: center; gap: 5px;">
+                            <i class="fas fa-calendar"></i> ${movie.year}
+                        </span>
+                        ${movie.releaseDate ? `<span style="display: flex; align-items: center; gap: 5px;">
+                            <i class="fas fa-ticket"></i> ${movie.releaseDate}
+                        </span>` : ''}
+                    </div>
+                    
+                    <div class="genre-tags">
+                        ${movie.genre.map(g => `<span class="genre-tag">${g}</span>`).join('')}
+                    </div>
+                    
+                    ${movie.tagline ? `<div style="
+                        font-style: italic;
+                        color: var(--text-secondary);
+                        font-size: 1.2rem;
+                        margin: 20px 0;
+                        padding-left: 20px;
+                        border-left: 3px solid var(--primary);
+                    ">"${movie.tagline}"</div>` : ''}
+                    
+                    <div class="detail-overview">
+                        <h3 style="margin-bottom: 15px; color: var(--text-primary);">Overview</h3>
+                        <p>${movie.description}</p>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin: 30px 0;">
+                        <div style="background: var(--bg-secondary); padding: 20px; border-radius: 10px;">
+                            <div style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 5px;">Director</div>
+                            <div style="font-weight: 600;">${movie.director}</div>
+                        </div>
+                        ${movie.budget ? `<div style="background: var(--bg-secondary); padding: 20px; border-radius: 10px;">
+                            <div style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 5px;">Budget</div>
+                            <div style="font-weight: 600;">${movie.budget}</div>
+                        </div>` : ''}
+                        ${movie.revenue ? `<div style="background: var(--bg-secondary); padding: 20px; border-radius: 10px;">
+                            <div style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 5px;">Revenue</div>
+                            <div style="font-weight: 600;">${movie.revenue}</div>
+                        </div>` : ''}
+                    </div>
+                    
+                    <div class="detail-actions">
+                        <button class="btn btn-primary" onclick="toggleFavorite(${movie.id})">
+                            <i class="fas ${isFavorite(movie.id) ? 'fa-heart' : 'fa-heart'}"></i>
+                            ${isFavorite(movie.id) ? 'Remove from Watchlist' : 'Add to Watchlist'}
+                        </button>
+                        <button class="btn btn-secondary" onclick="playTrailer()">
+                            <i class="fas fa-play"></i> Watch Trailer
+                        </button>
+                        <button class="btn btn-secondary" onclick="shareMovie(${movie.id})">
+                            <i class="fas fa-share"></i> Share
+                        </button>
+                    </div>
+                    
+                    <div class="cast-section">
+                        <h2 style="margin-bottom: 25px;">Cast</h2>
+                        <div class="cast-list">
+                            ${movie.cast.slice(0, 8).map(actor => `
+                                <div class="cast-item">
+                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80" 
+                                         alt="${actor}" 
+                                         class="cast-photo">
+                                    <div class="cast-name">${actor}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    
+                    ${similarMovies.length > 0 ? `
+                    <div class="similar-movies">
+                        <h2 style="margin-bottom: 25px;">Similar Movies</h2>
+                        <div class="similar-grid">
+                            ${similarMovies.map(sm => `
+                                <div class="movie-card" style="cursor: pointer;" onclick="showMovieDetails(${sm.id})">
+                                    <img src="${sm.poster}" alt="${sm.title}" class="movie-poster">
+                                    <div class="movie-info">
+                                        <h3 class="movie-title">${sm.title}</h3>
+                                        <div class="movie-meta">
+                                            <span>${sm.year}</span>
+                                            <span class="rating">
+                                                <i class="fas fa-star"></i> ${sm.rating}
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        function playTrailer() {
+            showNotification("Trailer would play here! In a real app, this would embed a YouTube video.");
+        }
+
+        function shareMovie(movieId) {
+            const movie = MOVIES.find(m => m.id === movieId);
+            if (movie && navigator.share) {
+                navigator.share({
+                    title: `Check out ${movie.title} on NextGenTV`,
+                    text: `I found this amazing movie: ${movie.title} (${movie.year})`,
+                    url: window.location.href
+                });
+            } else {
+                showNotification("Share feature copied movie details to clipboard!");
+            }
+        }
+
+        // ===== SEARCH FUNCTIONALITY =====
+        function setupSearch() {
+            const searchInput = document.getElementById('searchInput');
+            const heroSearch = document.getElementById('heroSearch');
+            
+            // Enter key support
+            [searchInput, heroSearch].forEach(input => {
+                input.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') performSearch();
+                });
+            });
+            
+            // Real-time search
+            searchInput.addEventListener('input', debounce(performSearch, 500));
+        }
+
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+
+        function performSearch() {
+            const query = document.getElementById('searchInput').value || 
+                         document.getElementById('heroSearch').value;
+            
+            if (!query.trim()) {
+                showNotification("Please enter a search term");
+                return;
+            }
+            
+            currentSearchQuery = query;
+            currentPageNumber = 1;
+            
+            showPage('search');
+            showLoading();
+            
+            // Simulate API delay
+            setTimeout(() => {
+                const results = [...MOVIES, ...COMING_SOON_MOVIES].filter(movie => 
+                    movie.title.toLowerCase().includes(query.toLowerCase()) ||
+                    movie.genre.some(g => g.toLowerCase().includes(query.toLowerCase())) ||
+                    movie.cast.some(c => c.toLowerCase().includes(query.toLowerCase())) ||
+                    movie.director.toLowerCase().includes(query.toLowerCase()) ||
+                    (movie.description && movie.description.toLowerCase().includes(query.toLowerCase()))
+                );
+                
+                document.getElementById('searchCount').textContent = 
+                    `Found ${results.length} results for "${query}"`;
+                
+                displayMovies(results, 'searchResults');
+                
+                // Show/hide no results message
+                document.getElementById('noResults').style.display = 
+                    results.length === 0 ? 'block' : 'none';
+                
+                // Show/hide pagination
+                document.querySelector('.pagination').style.display = 
+                    results.length > 12 ? 'flex' : 'none';
+                
+                hideLoading();
+            }, 500);
+        }
+
+        function applyFilters() {
+            const genre = document.getElementById('genreFilter').value;
+            const year = document.getElementById('yearFilter').value;
+            const minRating = parseFloat(document.getElementById('ratingFilter').value) || 0;
+            const sortBy = document.getElementById('sortFilter').value;
+            
+            let results = [...MOVIES, ...COMING_SOON_MOVIES];
+            
+            // Apply filters
+            if (genre) {
+                results = results.filter(movie => 
+                    movie.genre.some(g => g.toLowerCase().includes(genre))
+                );
+            }
+            
+            if (year && year.includes('-')) {
+                const [start, end] = year.split('-').map(Number);
+                results = results.filter(movie => movie.year >= start && movie.year <= end);
+            } else if (year) {
+                results = results.filter(movie => movie.year === parseInt(year));
+            }
+            
+            if (minRating > 0) {
+                results = results.filter(movie => movie.rating >= minRating);
+            }
+            
+            // Apply sorting
+            switch(sortBy) {
+                case 'rating':
+                    results.sort((a, b) => b.rating - a.rating);
+                    break;
+                case 'year':
+                    results.sort((a, b) => b.year - a.year);
+                    break;
+                case 'popularity':
+                    // Simulate popularity with rating + year
+                    results.sort((a, b) => (b.rating * 10 + b.year) - (a.rating * 10 + a.year));
+                    break;
+                default:
+                    // Relevance (default) - keep search relevance order
+                    break;
+            }
+            
+            displayMovies(results, 'searchResults');
+        }
+
+        function changePage(delta) {
+            currentPageNumber += delta;
+            if (currentPageNumber < 1) currentPageNumber = 1;
+            
+            document.querySelectorAll('.page-btn').forEach((btn, index) => {
+                btn.classList.toggle('active', index === currentPageNumber);
+            });
+            
+            // Simulate pagination
+            showNotification(`Loading page ${currentPageNumber}...`);
+        }
+
+        // ===== CATEGORIES =====
+        function setupCategories() {
+            const categories = [
+                { id: 'action', name: "Action", icon: "fa-explosion", count: MOVIES.filter(m => m.genre.includes('Action')).length },
+                { id: 'drama', name: "Drama", icon: "fa-masks-theater", count: MOVIES.filter(m => m.genre.includes('Drama')).length },
+                { id: 'comedy', name: "Comedy", icon: "fa-laugh", count: MOVIES.filter(m => m.genre.includes('Comedy')).length },
+                { id: 'sci-fi', name: "Sci-Fi", icon: "fa-rocket", count: MOVIES.filter(m => m.genre.includes('Sci-Fi')).length },
+                { id: 'horror', name: "Horror", icon: "fa-ghost", count: MOVIES.filter(m => m.genre.includes('Horror')).length },
+                { id: 'romance', name: "Romance", icon: "fa-heart", count: MOVIES.filter(m => m.genre.includes('Romance')).length },
+                { id: 'thriller', name: "Thriller", icon: "fa-user-secret", count: MOVIES.filter(m => m.genre.includes('Thriller')).length },
+                { id: 'crime', name: "Crime", icon: "fa-handcuffs", count: MOVIES.filter(m => m.genre.includes('Crime')).length }
+            ];
+            
+            const container = document.getElementById('categories');
+            const categoryGrid = document.getElementById('categoryGrid');
+            
+            if (container) {
+                container.innerHTML = categories.map(cat => `
+                    <div class="category-card" onclick="showCategory('${cat.id}')">
+                        <div class="category-icon">
+                            <i class="fas ${cat.icon}"></i>
+                        </div>
+                        <h3>${cat.name}</h3>
+                        <div class="category-count">${cat.count} movies</div>
+                    </div>
+                `).join('');
+            }
+            
+            if (categoryGrid) {
+                categoryGrid.innerHTML = categories.map(cat => `
+                    <div class="category-card" onclick="showCategory('${cat.id}')">
+                        <div class="category-icon">
+                            <i class="fas ${cat.icon}"></i>
+                        </div>
+                        <h3>${cat.name}</h3>
+                        <div class="category-count">${cat.count} movies</div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function loadCategoryPage() {
+            // Already loaded by setupCategories
+        }
+
+        function showCategory(categoryId) {
+            const categoryNames = {
+                'action': 'Action',
+                'drama': 'Drama',
+                'comedy': 'Comedy',
+                'sci-fi': 'Sci-Fi',
+                'horror': 'Horror',
+                'romance': 'Romance',
+                'thriller': 'Thriller',
+                'crime': 'Crime'
+            };
+            
+            const categoryMovies = MOVIES.filter(movie => 
+                movie.genre.some(g => g.toLowerCase().includes(categoryId))
+            );
+            
+            // Create a temporary category page
+            showPage('categories');
+            document.getElementById('categoryGrid').innerHTML = `
+                <div style="grid-column: 1 / -1;">
+                    <h2 class="section-title">${categoryNames[categoryId]} Movies</h2>
+                    <p style="color: var(--text-secondary); margin-bottom: 30px;">
+                        ${categoryMovies.length} movies found in this category
+                    </p>
+                    <div class="movies-grid">
+                        ${categoryMovies.map(movie => `
+                            <div class="movie-card" onclick="showMovieDetails(${movie.id})">
+                                <button class="favorite-btn ${isFavorite(movie.id) ? 'active' : ''}" 
+                                        onclick="event.stopPropagation(); toggleFavorite(${movie.id})">
+                                    <i class="fas fa-heart"></i>
+                                </button>
+                                <img src="${movie.poster}" alt="${movie.title}" class="movie-poster">
+                                <div class="movie-info">
+                                    <h3 class="movie-title">${movie.title}</h3>
+                                    <div class="movie-meta">
+                                        <span>${movie.year}</span>
+                                        <span class="rating">
+                                            <i class="fas fa-star"></i> ${movie.rating}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function showTrending() {
+            showPage('home');
+            setTimeout(() => {
+                document.querySelector('.trending-section').scrollIntoView({ behavior: 'smooth' });
+            }, 100);
+        }
+
+        function showTopRated() {
+            showPage('home');
+            setTimeout(() => {
+                const topRatedSection = document.querySelector('#topRatedMovies').closest('section');
+                topRatedSection.scrollIntoView({ behavior: 'smooth' });
+            }, 100);
+        }
+
+        // ===== FAVORITES =====
+        function toggleFavorite(movieId) {
+            const movie = [...MOVIES, ...COMING_SOON_MOVIES].find(m => m.id === movieId);
+            if (!movie) return;
+            
+            const index = favorites.findIndex(f => f.id === movieId);
+            
+            if (index === -1) {
+                // Add to favorites
+                favorites.push({
+                    id: movie.id,
+                    title: movie.title,
+                    poster: movie.poster,
+                    rating: movie.rating,
+                    year: movie.year,
+                    genre: movie.genre,
+                    added: new Date().toISOString()
+                });
+                showNotification('Added to your watchlist! ❤️');
+            } else {
+                // Remove from favorites
+                favorites.splice(index, 1);
+                showNotification('Removed from watchlist');
+            }
+            
+            // Save to localStorage
+            localStorage.setItem('nextgentv_favorites', JSON.stringify(favorites));
+            
+            // Update UI
+            updateFavoritesCount();
+            updateFavoriteButtons();
+            
+            // Reload current view if needed
+            if (currentPage === 'favorites') {
+                loadFavorites();
+            }
+        }
+
+        function isFavorite(movieId) {
+            return favorites.some(f => f.id === movieId);
+        }
+
+        function loadFavorites() {
+            const container = document.getElementById('favoritesList');
+            const emptyState = document.getElementById('emptyFavorites');
+            
+            if (favorites.length === 0) {
+                container.innerHTML = '';
+                emptyState.style.display = 'block';
+                return;
+            }
+            
+            emptyState.style.display = 'none';
+            
+            // Sort favorites
+            const sortBy = document.getElementById('sortFavorites').value;
+            let sortedFavorites = [...favorites];
+            
+            switch(sortBy) {
+                case 'rating':
+                    sortedFavorites.sort((a, b) => b.rating - a.rating);
+                    break;
+                case 'title':
+                    sortedFavorites.sort((a, b) => a.title.localeCompare(b.title));
+                    break;
+                case 'year':
+                    sortedFavorites.sort((a, b) => b.year - a.year);
+                    break;
+                default:
+                    sortedFavorites.sort((a, b) => new Date(b.added) - new Date(a.added));
+            }
+            
+            // Display favorites
+            container.innerHTML = sortedFavorites.map(fav => {
+                const movie = [...MOVIES, ...COMING_SOON_MOVIES].find(m => m.id === fav.id);
+                return `
+                    <div class="movie-card" onclick="showMovieDetails(${fav.id})">
+                        <button class="favorite-btn active" 
+                                onclick="event.stopPropagation(); toggleFavorite(${fav.id})">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                        <img src="${movie?.poster || fav.poster}" alt="${fav.title}" class="movie-poster">
+                        <div class="movie-info">
+                            <h3 class="movie-title">${fav.title}</h3>
+                            <div class="movie-meta">
+                                <span>${fav.year}</span>
+                                <span class="rating">
+                                    <i class="fas fa-star"></i> ${fav.rating || 'N/A'}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function sortFavorites() {
+            loadFavorites();
+        }
+
+        function updateFavoritesCount() {
+            const count = favorites.length;
+            document.getElementById('favoritesCount').textContent = count;
+        }
+
+        function updateFavoriteButtons() {
+            // This would update all favorite buttons on the page
+            // For simplicity, we'll just reload the current view
+            if (currentPage === 'home') {
+                loadHomePage();
+            }
+        }
+
+        // ===== THEME TOGGLE =====
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon();
+        }
+
+        function updateThemeIcon() {
+            const themeBtn = document.querySelector('.nav-btn[title="Toggle Theme"] i');
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            
+            if (themeBtn) {
+                themeBtn.className = currentTheme === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
+            }
+        }
+
+        // ===== UTILITY FUNCTIONS =====
+        function showLoading() {
+            document.getElementById('loading').classList.add('active');
+        }
+
+        function hideLoading() {
+            document.getElementById('loading').classList.remove('active');
+        }
+
+        function showNotification(message) {
+            // Remove existing notification
+            const existing = document.querySelector('.notification');
+            if (existing) existing.remove();
+            
+            // Create notification
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.innerHTML = `
+                <i class="fas fa-check-circle" style="font-size: 1.5rem;"></i>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideInRight 0.3s ease reverse forwards';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        function subscribeNewsletter() {
+            const email = document.getElementById('newsletterEmail').value;
+            if (email && email.includes('@')) {
+                showNotification('Thank you for subscribing to our newsletter!');
+                document.getElementById('newsletterEmail').value = '';
+            } else {
+                showNotification('Please enter a valid email address');
+            }
+        }
+    </script>
+</body>
+</html>
